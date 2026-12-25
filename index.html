@@ -88,7 +88,8 @@
       margin-bottom: 4px;
       color: #1a1a2e;
     }
-    .event-card .course-note { font-size: 11px; color: #7a8faa; margin: -4px 0 8px; }
+    .event-row .orig { font-size: 10px; color: #9aa8bd; margin-right: 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .event-row .time.conv { color: #5a6a85; font-weight: 500; }
     .event-card .stroke-badge {
       display: inline-block;
       font-size: 10px;
@@ -194,7 +195,7 @@
 <header>
   <div class="avatar">TM</div>
   <h1>Tommy</h1>
-  <p>WMY-NJ &nbsp;·&nbsp; Age 12 &nbsp;·&nbsp; Boys 11–12 &nbsp;·&nbsp; y = yards, m = meters</p>
+  <p>WMY-NJ &nbsp;·&nbsp; Age 12 &nbsp;·&nbsp; Boys 11–12 &nbsp;·&nbsp; All times in yards &nbsp;·&nbsp; ≈ = converted from meters</p>
 </header>
 
 <div class="cards" id="summary-cards"></div>
@@ -217,7 +218,7 @@
   </table>
 </div>
 
-<footer>Last updated Dec 25, 2026 · 12/19 vs RY times are from the scoreboard (unofficial)</footer>
+<footer>Last updated Dec 25, 2026 · All times shown in short course yards. Meters swims (≈, hollow dots) are converted with the Colorado Swimming factors (×0.9009, minus a turn adjustment for long course) and are estimates, not official yards times · 12/19 vs RY times are from the scoreboard (unofficial)</footer>
 
 <script>
 // ── Raw data ─────────────────────────────────────────────────────────────────
@@ -278,13 +279,6 @@ function fmtDate(dateStr) {
   const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   return `${months[parseInt(m,10)-1]} ${y}`;
 }
-const courseRank  = { SCY:0, SCM:1, LCM:2 };
-const courseLabel = { SCY:"Short course yards", SCM:"Short course meters", LCM:"Long course meters" };
-function eventSort(a, b, swimsA, swimsB) {
-  const da = parseInt(a), db = parseInt(b);
-  if (da !== db) return da - db;
-  return courseRank[swimsA[0].course] - courseRank[swimsB[0].course];
-}
 function shortMeet(name) {
   if (name.includes("vs RY") && name.includes("scoreboard")) return "vs RY (scoreboard)";
   if (name.includes("vs RY"))   return "vs RY";
@@ -300,21 +294,44 @@ function shortMeet(name) {
   return name;
 }
 
+// ── Convert every swim to short course yards (SCY) ───────────────────────────
+// Colorado Swimming factors (used across US age-group swimming):
+//   SCM -> SCY: time x 0.9009 (same number of turns)
+//   LCM -> SCY: time x 0.9009 minus a per-event turn adjustment (seconds)
+const LCM_ADJ = { Free:{50:0.72,100:1.44,200:2.88}, Back:{50:0.54,100:1.08,200:2.16},
+                  Breast:{50:0.90,100:1.80,200:3.60}, Fly:{50:0.63,100:1.26,200:2.52}, IM:{200:2.88,400:5.77} };
+const COURSE_SHORT = { SCY:"yd", SCM:"SCM", LCM:"LCM" };
+function toSCY(sec, course, stroke, dist) {
+  if (sec === null || sec === undefined) return null;
+  if (course === "SCY") return sec;
+  if (course === "SCM") return +(sec * 0.9009).toFixed(2);
+  const adj = (LCM_ADJ[stroke] || {})[dist] || 0;
+  return +(sec * 0.9009 - adj).toFixed(2);
+}
+raw.forEach(r => {
+  r.dist      = parseInt(r.event, 10);
+  r.key       = `${r.dist} ${r.stroke}`;          // one card per event, in yards
+  r.converted = r.course !== "SCY";
+  r.yards     = toSCY(r.finals, r.course, r.stroke, r.dist);
+});
+function timeLabel(s) { return (s.converted ? "≈ " : "") + fmtTime(s.yards); }
+function origLabel(s) { return s.converted ? `${fmtTime(s.finals)} ${COURSE_SHORT[s.course]}` : ""; }
+
 // ── Group by event (sorted chronologically) ───────────────────────────────────
 const byEvent = {};
 raw.forEach(r => {
-  if (!byEvent[r.event]) byEvent[r.event] = [];
-  byEvent[r.event].push(r);
+  if (!byEvent[r.key]) byEvent[r.key] = [];
+  byEvent[r.key].push(r);
 });
 Object.values(byEvent).forEach(arr => arr.sort((a, b) => a.date.localeCompare(b.date)));
 
-// Annotate each swim with delta vs previous meet's finals (ignores entry times)
+// Annotate each swim with delta vs previous meet (in yards, ignores entry times)
 Object.values(byEvent).forEach(swims => {
-  let prevFinals = null;
+  let prev = null;
   swims.forEach(s => {
-    if (!s.dq && s.finals !== null) {
-      s.meetDelta = prevFinals !== null ? +(s.finals - prevFinals).toFixed(2) : null;
-      prevFinals = s.finals;
+    if (!s.dq && s.yards !== null) {
+      s.meetDelta = prev !== null ? +(s.yards - prev).toFixed(2) : null;
+      prev = s.yards;
     } else {
       s.meetDelta = null;
     }
@@ -332,7 +349,7 @@ document.getElementById("summary-cards").innerHTML = [
   { label: "Meets",         value: totalMeets,                      sub: "recorded" },
   { label: "Swims",         value: totalSwims,                      sub: "total entries" },
   { label: "Times Dropped", value: drops.length,                     sub: `of ${allDeltas.length} comparisons`, cls: "drop" },
-  { label: "Best Drop",     value: fmtDelta(bestDrop.meetDelta) + "s", sub: bestDrop.event, cls: "drop" },
+  { label: "Best Drop",     value: fmtDelta(bestDrop.meetDelta) + "s", sub: bestDrop.key + " (yd)", cls: "drop" },
 ].map(c => `<div class="card">
     <div class="label">${c.label}</div>
     <div class="value ${c.cls || ""}">${c.value}</div>
@@ -354,21 +371,22 @@ const chartQueue = [];
 let chartIdx = 0;
 
 const sectionsHtml = strokeOrder.filter(s => byStroke[s]).map(stroke => {
-  const sortedByDist = [...byStroke[stroke]].sort((a, b) => eventSort(a[0], b[0], a[1], b[1]));
+  const sortedByDist = [...byStroke[stroke]].sort((a, b) => parseInt(a[0]) - parseInt(b[0]));
 
   const cardsHtml = sortedByDist.map(([eventName, swims]) => {
-    const color       = strokeColor[stroke] || "#6b7280";
-    const cid         = `chart-${chartIdx++}`;
-    const is100m      = eventName.startsWith("100");
-    const validSwims  = swims.filter(s => !s.dq && s.finals !== null);
+    const color      = strokeColor[stroke] || "#6b7280";
+    const cid        = `chart-${chartIdx++}`;
+    const is100      = eventName.startsWith("100");
+    const validSwims = swims.filter(s => !s.dq && s.yards !== null);
 
     if (validSwims.length > 0) {
-      chartQueue.push({ cid, times: validSwims.map(s => s.finals), labels: validSwims.map(s => `${shortMeet(s.meet)} · ${fmtDate(s.date)}`), color });
+      chartQueue.push({ cid, swims: validSwims, color });
     }
 
     const rowsHtml = swims.map(s => {
+      const meetCell = `<span class="meet-name">${shortMeet(s.meet)} · ${fmtDate(s.date)}</span>`;
       if (s.dq) return `<div class="event-row">
-        <span class="meet-name">${shortMeet(s.meet)} · ${fmtDate(s.date)}</span>
+        ${meetCell}
         <span class="time" style="color:#c0392b">DQ</span>
         <span class="delta" style="color:#c0392b">—</span>
       </div>`;
@@ -376,7 +394,7 @@ const sectionsHtml = strokeOrder.filter(s => byStroke[s]).map(stroke => {
       const cls      = hasDelta ? (s.meetDelta <= 0 ? "drop" : "added") : "";
       const deltaStr = hasDelta ? `${s.meetDelta <= 0 ? "▼" : "▲"} ${Math.abs(s.meetDelta).toFixed(2)}s` : "—";
       let splitHtml = "";
-      if (is100m && s.notes && s.notes.startsWith("Split:")) {
+      if (is100 && !s.converted && s.notes && s.notes.startsWith("Split:")) {
         const parts = s.notes.replace("Split:", "").trim().split("+").map(p => p.trim());
         if (parts.length === 2) {
           splitHtml = `<div class="splits">
@@ -385,16 +403,16 @@ const sectionsHtml = strokeOrder.filter(s => byStroke[s]).map(stroke => {
           </div>`;
         }
       }
+      const orig = s.converted ? `<span class="orig">${origLabel(s)}</span>` : "";
       return `<div class="event-row">
-        <span class="meet-name">${shortMeet(s.meet)} · ${fmtDate(s.date)}</span>
-        <span class="time">${fmtTime(s.finals)}</span>
+        ${meetCell}
+        ${orig}<span class="time${s.converted ? " conv" : ""}">${timeLabel(s)}</span>
         <span class="delta ${cls}">${deltaStr}</span>
       </div>${splitHtml}`;
     }).join("");
 
     return `<div class="event-card">
       <h3>${eventName}</h3>
-      <div class="course-note">${courseLabel[swims[0].course] || ""}</div>
       <span class="stroke-badge badge-${stroke}">${stroke}</span>
       <div class="chart-wrap"><canvas id="${cid}"></canvas></div>
       <div class="event-rows">${rowsHtml}</div>
@@ -407,20 +425,26 @@ const sectionsHtml = strokeOrder.filter(s => byStroke[s]).map(stroke => {
 
 document.getElementById("stroke-sections").innerHTML = sectionsHtml;
 
-chartQueue.forEach(({ cid, times, labels, color }) => {
+chartQueue.forEach(({ cid, swims, color }) => {
   const ctx = document.getElementById(cid);
   if (!ctx) return;
-  const validTimes = times.filter(t => t !== null);
-  const minT = Math.min(...validTimes);
-  const maxT = Math.max(...validTimes);
+  const times  = swims.map(s => s.yards);
+  const labels = swims.map(s => `${shortMeet(s.meet)} · ${fmtDate(s.date)}`);
+  const minT = Math.min(...times);
+  const maxT = Math.max(...times);
   const pad  = (maxT - minT) * 0.3 || 2;
   new Chart(ctx, {
     type: "line",
     data: { labels, datasets: [{ data: times, borderColor: color, backgroundColor: color + "22",
-      borderWidth: 2, pointRadius: 5, pointBackgroundColor: color, fill: true, tension: 0.3 }] },
+      borderWidth: 2, pointRadius: 5, fill: true, tension: 0.3,
+      pointBackgroundColor: swims.map(s => s.converted ? "#ffffff" : color),
+      pointBorderColor: color, pointBorderWidth: 2 }] },
     options: {
       responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => " " + fmtTime(c.parsed.y) } } },
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => {
+        const s = swims[c.dataIndex];
+        return " " + timeLabel(s) + " yd" + (s.converted ? ` (swum ${origLabel(s)})` : "");
+      } } } },
       scales: {
         x: { ticks: { color: "#7a8faa", font: { size: 10 } }, grid: { color: "#e4ecf7" } },
         y: { min: Math.max(0, minT - pad), max: maxT + pad,
@@ -431,16 +455,16 @@ chartQueue.forEach(({ cid, times, labels, color }) => {
   });
 });
 
-// ── Best times table ──────────────────────────────────────────────────────────
+// ── Best times table (yards) ──────────────────────────────────────────────────
 const sortedEvents = Object.keys(byEvent).sort((a, b) => {
   const sa = strokeOrder.indexOf(byEvent[a][0].stroke), sb = strokeOrder.indexOf(byEvent[b][0].stroke);
   if (sa !== sb) return sa - sb;
-  return eventSort(a, b, byEvent[a], byEvent[b]);
+  return parseInt(a) - parseInt(b);
 });
 
 document.getElementById("best-times-body").innerHTML = sortedEvents.map(eventName => {
   const swims      = byEvent[eventName];
-  const validSwims = swims.filter(s => !s.dq && s.finals !== null);
+  const validSwims = swims.filter(s => !s.dq && s.yards !== null);
   if (validSwims.length === 0) {
     const s = swims[0];
     return `<tr>
@@ -451,15 +475,15 @@ document.getElementById("best-times-body").innerHTML = sortedEvents.map(eventNam
       <td style="color:#c0392b">—</td>
     </tr>`;
   }
-  const best      = validSwims.reduce((b, s) => s.finals < b.finals ? s : b, validSwims[0]);
-  const eventDrop = validSwims.length > 1 ? +(best.finals - validSwims[0].finals).toFixed(2) : null;
+  const best      = validSwims.reduce((b, s) => s.yards < b.yards ? s : b, validSwims[0]);
+  const eventDrop = validSwims.length > 1 ? +(best.yards - validSwims[0].yards).toFixed(2) : null;
   const cls       = eventDrop !== null ? (eventDrop <= 0 ? "drop" : "added") : "";
   return `<tr>
     <td>${eventName}</td>
-    <td class="best-time">${fmtTime(best.finals)}</td>
+    <td class="best-time">${timeLabel(best)}</td>
     <td>${shortMeet(best.meet)}</td>
     <td>${best.date}</td>
-    <td class="${cls}">${eventDrop !== null ? fmtDelta(eventDrop) + "s" : "—"}</td>
+    <td class="${cls}">${eventDrop !== null && eventDrop !== 0 ? fmtDelta(eventDrop) + "s" : "—"}</td>
   </tr>`;
 }).join("");
 </script>
