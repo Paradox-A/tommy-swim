@@ -88,6 +88,7 @@
       margin-bottom: 4px;
       color: #1a1a2e;
     }
+    .event-card .course-note { font-size: 11px; color: #7a8faa; margin: -4px 0 8px; }
     .event-card .stroke-badge {
       display: inline-block;
       font-size: 10px;
@@ -193,7 +194,7 @@
 <header>
   <div class="avatar">TM</div>
   <h1>Tommy</h1>
-  <p>WMY-NJ &nbsp;·&nbsp; Age 11 &nbsp;·&nbsp; Boys 11–12</p>
+  <p>WMY-NJ &nbsp;·&nbsp; Age 12 &nbsp;·&nbsp; Boys 11–12 &nbsp;·&nbsp; y = yards, m = meters</p>
 </header>
 
 <div class="cards" id="summary-cards"></div>
@@ -216,28 +217,50 @@
   </table>
 </div>
 
-<footer>Last updated Jul 26, 2026</footer>
+<footer>Last updated Dec 25, 2026 · 12/19 vs RY times are from the scoreboard (unofficial)</footer>
 
 <script>
 // ── Raw data ─────────────────────────────────────────────────────────────────
 const raw = [
-  { meet:"CAT May The Splash Be With You", date:"2026-05-09", event:"100m Free",   stroke:"Free",   entry:125.99, finals:105.34, change:-20.65, place:24, seed:25, notes:"Split: 50.67 + 54.67" },
-  { meet:"CAT May The Splash Be With You", date:"2026-05-09", event:"50m Back",    stroke:"Back",   entry:65.99,  finals:51.57,  change:-14.42, place:34, seed:37 },
-  { meet:"CAT May The Splash Be With You", date:"2026-05-09", event:"50m Breast",  stroke:"Breast", entry:65.99,  finals:58.29,  change:-7.70,  place:22, seed:24 },
-  { meet:"HACY Summer Solstice",           date:"2026-05-30", event:"100m Breast", stroke:"Breast", entry:114.44, finals:120.73, change:+6.29,  place:27, seed:18, notes:"Split: 58.18 + 62.55" },
-  { meet:"HACY Summer Solstice",           date:"2026-05-30", event:"50m Back",    stroke:"Back",   entry:44.33,  finals:55.27,  change:+10.94, place:50, seed:18 },
-  { meet:"HACY Summer Solstice",           date:"2026-05-30", event:"50m Free",    stroke:"Free",   entry:39.33,  finals:45.26,  change:+5.93,  place:55, seed:39 },
-  { meet:"HACY Summer Solstice",           date:"2026-05-31", event:"50m Fly",     stroke:"Fly",    entry:45.55,  finals:63.61,  change:+18.06, place:36, seed:18 },
-  { meet:"HACY Summer Solstice",           date:"2026-05-31", event:"100m Back",   stroke:"Back",   entry:95.55,  finals:null,   change:null,   place:"DQ", seed:12, dq:true },
-  { meet:"HACY Summer Solstice",           date:"2026-05-31", event:"100m Free",   stroke:"Free",   entry:85.55,  finals:103.94, change:+18.39, place:49, seed:29, notes:"Split: 50.92 + 53.02" },
-  { meet:"Big CAT LC Challenge",           date:"2026-06-13", event:"50m Free",    stroke:"Free",   entry:48.99,  finals:45.03,  change:-3.96,  place:32, seed:30 },
-  { meet:"Big CAT LC Challenge",           date:"2026-06-13", event:"50m Breast",  stroke:"Breast", entry:58.29,  finals:55.99,  change:-2.30,  place:15, seed:14 },
-  { meet:"Big CAT LC Challenge",           date:"2026-06-13", event:"100m Back",   stroke:"Back",   entry:122.00, finals:119.53, change:-2.47,  place:24, seed:21, notes:"Split: 57.10 + 62.43" },
-  { meet:"Big CAT LC Challenge",           date:"2026-06-14", event:"50m Back",    stroke:"Back",   entry:51.57,  finals:52.53,  change:+0.96,  place:15, seed:13 },
-  { meet:"Big CAT LC Challenge",           date:"2026-06-14", event:"100m Breast", stroke:"Breast", entry:130.99, finals:123.77, change:-7.22,  place:19, seed:18, notes:"Split: 59.32 + 64.45" },
-  { meet:"Big CAT LC Challenge",           date:"2026-06-14", event:"100m Free",   stroke:"Free",   entry:105.34, finals:102.68, change:-2.66,  place:19, seed:18 },
-  { meet:"GSCY 13 & Under Championships",  date:"2026-07-24", event:"50m Breast",  stroke:"Breast", entry:null,   finals:53.74,  change:null,   place:46, seed:null },
-  { meet:"GSCY 13 & Under Championships",  date:"2026-07-24", event:"50m Free",    stroke:"Free",   entry:null,   finals:48.10,  change:null,   place:91, seed:null },
+  { meet:"CAT May The Splash Be With You", date:"2026-05-09", event:"100m Free", course:"LCM", stroke:"Free", entry:125.99, finals:105.34, change:-20.65, place:24, seed:25, notes:"Split: 50.67 + 54.67" },
+  { meet:"CAT May The Splash Be With You", date:"2026-05-09", event:"50m Back", course:"LCM", stroke:"Back", entry:65.99, finals:51.57, change:-14.42, place:34, seed:37 },
+  { meet:"CAT May The Splash Be With You", date:"2026-05-09", event:"50m Breast", course:"LCM", stroke:"Breast", entry:65.99, finals:58.29, change:-7.70, place:22, seed:24 },
+  { meet:"HACY Summer Solstice", date:"2026-05-30", event:"100m Breast", course:"LCM", stroke:"Breast", entry:114.44, finals:120.73, change:+6.29, place:27, seed:18, notes:"Split: 58.18 + 62.55" },
+  { meet:"HACY Summer Solstice", date:"2026-05-30", event:"50m Back", course:"LCM", stroke:"Back", entry:44.33, finals:55.27, change:+10.94, place:50, seed:18 },
+  { meet:"HACY Summer Solstice", date:"2026-05-30", event:"50m Free", course:"LCM", stroke:"Free", entry:39.33, finals:45.26, change:+5.93, place:55, seed:39 },
+  { meet:"HACY Summer Solstice", date:"2026-05-31", event:"50m Fly", course:"LCM", stroke:"Fly", entry:45.55, finals:63.61, change:+18.06, place:36, seed:18 },
+  { meet:"HACY Summer Solstice", date:"2026-05-31", event:"100m Back", course:"LCM", stroke:"Back", entry:95.55, finals:null, change:null, place:"DQ", seed:12, dq:true },
+  { meet:"HACY Summer Solstice", date:"2026-05-31", event:"100m Free", course:"LCM", stroke:"Free", entry:85.55, finals:103.94, change:+18.39, place:49, seed:29, notes:"Split: 50.92 + 53.02" },
+  { meet:"Big CAT LC Challenge", date:"2026-06-13", event:"50m Free", course:"LCM", stroke:"Free", entry:48.99, finals:45.03, change:-3.96, place:32, seed:30 },
+  { meet:"Big CAT LC Challenge", date:"2026-06-13", event:"50m Breast", course:"LCM", stroke:"Breast", entry:58.29, finals:55.99, change:-2.30, place:15, seed:14 },
+  { meet:"Big CAT LC Challenge", date:"2026-06-13", event:"100m Back", course:"LCM", stroke:"Back", entry:122.00, finals:119.53, change:-2.47, place:24, seed:21, notes:"Split: 57.10 + 62.43" },
+  { meet:"Big CAT LC Challenge", date:"2026-06-14", event:"50m Back", course:"LCM", stroke:"Back", entry:51.57, finals:52.53, change:+0.96, place:15, seed:13 },
+  { meet:"Big CAT LC Challenge", date:"2026-06-14", event:"100m Breast", course:"LCM", stroke:"Breast", entry:130.99, finals:123.77, change:-7.22, place:19, seed:18, notes:"Split: 59.32 + 64.45" },
+  { meet:"Big CAT LC Challenge", date:"2026-06-14", event:"100m Free", course:"LCM", stroke:"Free", entry:105.34, finals:102.68, change:-2.66, place:19, seed:18 },
+  { meet:"GSCY 13 & Under Championships", date:"2026-07-24", event:"50m Breast", course:"LCM", stroke:"Breast", entry:50.42, finals:53.74, change:+3.32, place:46, seed:null },
+  { meet:"GSCY 13 & Under Championships", date:"2026-07-24", event:"50m Free", course:"LCM", stroke:"Free", entry:37.88, finals:48.10, change:+10.22, place:91, seed:null },
+  { meet:"MAY vs WMY 2025", date:"2025-11-08", event:"50y Free", course:"SCY", stroke:"Free", entry:null, finals:41.59, change:null, place:6, seed:null },
+  { meet:"MAY vs WMY 2025", date:"2025-11-08", event:"50y Back", course:"SCY", stroke:"Back", entry:null, finals:50.38, change:null, place:8, seed:null },
+  { meet:"WMY Boys 2 vs WEY 2025", date:"2025-11-22", event:"50y Breast", course:"SCY", stroke:"Breast", entry:null, finals:52.48, change:null, place:5, seed:null },
+  { meet:"WMY Boys 2 vs WEY 2025", date:"2025-11-22", event:"100y IM", course:"SCY", stroke:"IM", entry:null, finals:114.25, change:null, place:3, seed:null },
+  { meet:"WMY vs RY 2026 Jan", date:"2026-01-10", event:"50y Fly", course:"SCY", stroke:"Fly", entry:null, finals:58.90, change:null, place:10, seed:null },
+  { meet:"WMY vs RY 2026 Jan", date:"2026-01-10", event:"100y IM", course:"SCY", stroke:"IM", entry:114.25, finals:null, change:null, place:"DQ", seed:null, dq:true },
+  { meet:"SAY Discovery Meet 2026", date:"2026-10-04", event:"100y Free", course:"SCY", stroke:"Free", entry:95.00, finals:87.53, change:-7.47, place:40, seed:null, notes:"Split: 40.60 + 46.93" },
+  { meet:"SAY Discovery Meet 2026", date:"2026-10-04", event:"100y IM", course:"SCY", stroke:"IM", entry:114.25, finals:null, change:null, place:"DQ", seed:42, dq:true },
+  { meet:"HCY Autumn Challenge", date:"2026-11-15", event:"50y Free", course:"SCY", stroke:"Free", entry:41.59, finals:36.42, change:-5.17, place:55, seed:65 },
+  { meet:"HCY Autumn Challenge", date:"2026-11-15", event:"100y IM", course:"SCY", stroke:"IM", entry:114.25, finals:94.92, change:-19.33, place:41, seed:null, notes:"Split: 46.50 + 48.42" },
+  { meet:"HCY Autumn Challenge", date:"2026-11-15", event:"50y Breast", course:"SCY", stroke:"Breast", entry:52.48, finals:46.09, change:-6.39, place:23, seed:38 },
+  { meet:"WMY Boys 2 vs WEY 2026", date:"2026-11-28", event:"50m Back (SC)", course:"SCM", stroke:"Back", entry:50.97, finals:49.49, change:-1.48, place:7, seed:null },
+  { meet:"WMY Boys 2 vs WEY 2026", date:"2026-11-28", event:"50m Fly (SC)", course:"SCM", stroke:"Fly", entry:62.91, finals:null, change:null, place:"DQ", seed:null, dq:true },
+  { meet:"SJAC Gator Classic 9-12", date:"2026-12-04", event:"100y Back", course:"SCY", stroke:"Back", entry:100.99, finals:95.56, change:-5.43, place:30, seed:32 },
+  { meet:"SJAC Gator Classic 9-12", date:"2026-12-04", event:"50y Breast", course:"SCY", stroke:"Breast", entry:46.09, finals:46.20, change:+0.11, place:21, seed:22 },
+  { meet:"SJAC Gator Classic 9-12", date:"2026-12-05", event:"100y Breast", course:"SCY", stroke:"Breast", entry:115.99, finals:98.36, change:-17.63, place:26, seed:null, notes:"Split: 47.59 + 50.77" },
+  { meet:"SJAC Gator Classic 9-12", date:"2026-12-05", event:"50y Back", course:"SCY", stroke:"Back", entry:50.38, finals:43.81, change:-6.57, place:32, seed:37 },
+  { meet:"SJAC Gator Classic 9-12", date:"2026-12-05", event:"100y Free", course:"SCY", stroke:"Free", entry:87.53, finals:84.01, change:-3.52, place:38, seed:null, notes:"Split: 39.28 + 44.73" },
+  { meet:"SJAC Gator Classic 9-12", date:"2026-12-06", event:"50y Free", course:"SCY", stroke:"Free", entry:36.42, finals:36.08, change:-0.34, place:45, seed:44 },
+  { meet:"SJAC Gator Classic 9-12", date:"2026-12-06", event:"100y IM", course:"SCY", stroke:"IM", entry:94.92, finals:94.07, change:-0.85, place:40, seed:null, notes:"Split: 44.81 + 49.26" },
+  { meet:"WMY Boys 2 vs RY (scoreboard)", date:"2026-12-19", event:"50y Breast", course:"SCY", stroke:"Breast", entry:46.09, finals:44.64, change:-1.45, place:1, seed:null, notes:"Scoreboard time (unofficial)" },
+  { meet:"WMY Boys 2 vs RY (scoreboard)", date:"2026-12-19", event:"50y Fly", course:"SCY", stroke:"Fly", entry:58.90, finals:46.55, change:-12.35, place:4, seed:null, notes:"Scoreboard time (unofficial)" },
 ];
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -255,7 +278,21 @@ function fmtDate(dateStr) {
   const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   return `${months[parseInt(m,10)-1]} ${y}`;
 }
+const courseRank  = { SCY:0, SCM:1, LCM:2 };
+const courseLabel = { SCY:"Short course yards", SCM:"Short course meters", LCM:"Long course meters" };
+function eventSort(a, b, swimsA, swimsB) {
+  const da = parseInt(a), db = parseInt(b);
+  if (da !== db) return da - db;
+  return courseRank[swimsA[0].course] - courseRank[swimsB[0].course];
+}
 function shortMeet(name) {
+  if (name.includes("vs RY") && name.includes("scoreboard")) return "vs RY (scoreboard)";
+  if (name.includes("vs RY"))   return "vs RY";
+  if (name.includes("vs WEY"))  return "vs WEY";
+  if (name.includes("MAY vs"))  return "vs MAY";
+  if (name.includes("SAY Discovery")) return "SAY Discovery";
+  if (name.includes("HCY Autumn"))    return "HCY Autumn";
+  if (name.includes("Gator"))   return "Gator Classic";
   if (name.includes("Big CAT")) return "Big CAT";
   if (name.includes("CAT"))     return "CAT May";
   if (name.includes("HACY"))    return "HACY Solstice";
@@ -317,7 +354,7 @@ const chartQueue = [];
 let chartIdx = 0;
 
 const sectionsHtml = strokeOrder.filter(s => byStroke[s]).map(stroke => {
-  const sortedByDist = [...byStroke[stroke]].sort((a, b) => parseInt(a[0]) - parseInt(b[0]));
+  const sortedByDist = [...byStroke[stroke]].sort((a, b) => eventSort(a[0], b[0], a[1], b[1]));
 
   const cardsHtml = sortedByDist.map(([eventName, swims]) => {
     const color       = strokeColor[stroke] || "#6b7280";
@@ -357,6 +394,7 @@ const sectionsHtml = strokeOrder.filter(s => byStroke[s]).map(stroke => {
 
     return `<div class="event-card">
       <h3>${eventName}</h3>
+      <div class="course-note">${courseLabel[swims[0].course] || ""}</div>
       <span class="stroke-badge badge-${stroke}">${stroke}</span>
       <div class="chart-wrap"><canvas id="${cid}"></canvas></div>
       <div class="event-rows">${rowsHtml}</div>
@@ -394,10 +432,10 @@ chartQueue.forEach(({ cid, times, labels, color }) => {
 });
 
 // ── Best times table ──────────────────────────────────────────────────────────
-const eventOrder  = ["50m Free","100m Free","50m Back","100m Back","50m Breast","100m Breast","50m Fly","100m Fly","200m IM"];
 const sortedEvents = Object.keys(byEvent).sort((a, b) => {
-  const ai = eventOrder.indexOf(a), bi = eventOrder.indexOf(b);
-  return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
+  const sa = strokeOrder.indexOf(byEvent[a][0].stroke), sb = strokeOrder.indexOf(byEvent[b][0].stroke);
+  if (sa !== sb) return sa - sb;
+  return eventSort(a, b, byEvent[a], byEvent[b]);
 });
 
 document.getElementById("best-times-body").innerHTML = sortedEvents.map(eventName => {

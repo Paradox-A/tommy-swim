@@ -1,18 +1,40 @@
-meet,date,event,distance_m,stroke,entry_time_sec,finals_time_sec,change_sec,place,seed,notes
-CAT May The Splash Be With You,2026-05-09,100m Free,100,Free,125.99,105.34,-20.65,24,25,Split: 50.67 + 54.67
-CAT May The Splash Be With You,2026-05-09,50m Back,50,Back,65.99,51.57,-14.42,34,37,
-CAT May The Splash Be With You,2026-05-09,50m Breast,50,Breast,65.99,58.29,-7.70,22,24,
-HACY Summer Solstice,2026-05-30,100m Breast,100,Breast,114.44,120.73,+6.29,27,18,Split: 58.18 + 62.55
-HACY Summer Solstice,2026-05-30,50m Back,50,Back,44.33,55.27,+10.94,50,18,
-HACY Summer Solstice,2026-05-30,50m Free,50,Free,39.33,45.26,+5.93,55,39,
-HACY Summer Solstice,2026-05-31,50m Fly,50,Fly,45.55,63.61,+18.06,36,18,
-HACY Summer Solstice,2026-05-31,100m Back,100,Back,95.55,,,,12,DQ
-HACY Summer Solstice,2026-05-31,100m Free,100,Free,85.55,103.94,+18.39,49,29,Split: 50.92 + 53.02
-Big CAT LC Challenge,2026-06-13,50m Free,50,Free,48.99,45.03,-3.96,32,30,
-Big CAT LC Challenge,2026-06-13,50m Breast,50,Breast,58.29,55.99,-2.30,15,14,
-Big CAT LC Challenge,2026-06-13,100m Back,100,Back,122.00,119.53,-2.47,24,21,Split: 57.10 + 62.43
-Big CAT LC Challenge,2026-06-14,50m Back,50,Back,51.57,52.53,+0.96,15,13,
-Big CAT LC Challenge,2026-06-14,100m Breast,100,Breast,130.99,123.77,-7.22,19,18,Split: 59.32 + 64.45
-Big CAT LC Challenge,2026-06-14,100m Free,100,Free,105.34,102.68,-2.66,19,18,
-GSCY 13 & Under Championships,2026-07-24,50m Breast,50,Breast,,53.74,,46,,
-GSCY 13 & Under Championships,2026-07-24,50m Free,50,Free,,48.10,,91,,
+meet,date,event,course,distance,stroke,entry_time_sec,finals_time_sec,change_sec,place,seed,notes
+CAT May The Splash Be With You,2026-05-09,100m Free,LCM,100,Free,125.99,105.34,-20.65,24,25,Split: 50.67 + 54.67
+CAT May The Splash Be With You,2026-05-09,50m Back,LCM,50,Back,65.99,51.57,-14.42,34,37,
+CAT May The Splash Be With You,2026-05-09,50m Breast,LCM,50,Breast,65.99,58.29,-7.70,22,24,
+HACY Summer Solstice,2026-05-30,100m Breast,LCM,100,Breast,114.44,120.73,+6.29,27,18,Split: 58.18 + 62.55
+HACY Summer Solstice,2026-05-30,50m Back,LCM,50,Back,44.33,55.27,+10.94,50,18,
+HACY Summer Solstice,2026-05-30,50m Free,LCM,50,Free,39.33,45.26,+5.93,55,39,
+HACY Summer Solstice,2026-05-31,50m Fly,LCM,50,Fly,45.55,63.61,+18.06,36,18,
+HACY Summer Solstice,2026-05-31,100m Back,LCM,100,Back,95.55,,,,12,DQ
+HACY Summer Solstice,2026-05-31,100m Free,LCM,100,Free,85.55,103.94,+18.39,49,29,Split: 50.92 + 53.02
+Big CAT LC Challenge,2026-06-13,50m Free,LCM,50,Free,48.99,45.03,-3.96,32,30,
+Big CAT LC Challenge,2026-06-13,50m Breast,LCM,50,Breast,58.29,55.99,-2.30,15,14,
+Big CAT LC Challenge,2026-06-13,100m Back,LCM,100,Back,122.00,119.53,-2.47,24,21,Split: 57.10 + 62.43
+Big CAT LC Challenge,2026-06-14,50m Back,LCM,50,Back,51.57,52.53,+0.96,15,13,
+Big CAT LC Challenge,2026-06-14,100m Breast,LCM,100,Breast,130.99,123.77,-7.22,19,18,Split: 59.32 + 64.45
+Big CAT LC Challenge,2026-06-14,100m Free,LCM,100,Free,105.34,102.68,-2.66,19,18,
+GSCY 13 & Under Championships,2026-07-24,50m Breast,LCM,50,Breast,50.42,53.74,+3.32,46,,
+GSCY 13 & Under Championships,2026-07-24,50m Free,LCM,50,Free,37.88,48.10,+10.22,91,,
+MAY vs WMY 2025,2025-11-08,50y Free,SCY,50,Free,,41.59,,6,,
+MAY vs WMY 2025,2025-11-08,50y Back,SCY,50,Back,,50.38,,8,,
+WMY Boys 2 vs WEY 2025,2025-11-22,50y Breast,SCY,50,Breast,,52.48,,5,,
+WMY Boys 2 vs WEY 2025,2025-11-22,100y IM,SCY,100,IM,,114.25,,3,,
+WMY vs RY 2026 Jan,2026-01-10,50y Fly,SCY,50,Fly,,58.90,,10,,
+WMY vs RY 2026 Jan,2026-01-10,100y IM,SCY,100,IM,114.25,,,,,DQ
+SAY Discovery Meet 2026,2026-10-04,100y Free,SCY,100,Free,95.00,87.53,-7.47,40,,Split: 40.60 + 46.93
+SAY Discovery Meet 2026,2026-10-04,100y IM,SCY,100,IM,114.25,,,,42,DQ
+HCY Autumn Challenge,2026-11-15,50y Free,SCY,50,Free,41.59,36.42,-5.17,55,65,
+HCY Autumn Challenge,2026-11-15,100y IM,SCY,100,IM,114.25,94.92,-19.33,41,,Split: 46.50 + 48.42
+HCY Autumn Challenge,2026-11-15,50y Breast,SCY,50,Breast,52.48,46.09,-6.39,23,38,
+WMY Boys 2 vs WEY 2026,2026-11-28,50m Back (SC),SCM,50,Back,50.97,49.49,-1.48,7,,
+WMY Boys 2 vs WEY 2026,2026-11-28,50m Fly (SC),SCM,50,Fly,62.91,,,,,DQ
+SJAC Gator Classic 9-12,2026-12-04,100y Back,SCY,100,Back,100.99,95.56,-5.43,30,32,
+SJAC Gator Classic 9-12,2026-12-04,50y Breast,SCY,50,Breast,46.09,46.20,+0.11,21,22,
+SJAC Gator Classic 9-12,2026-12-05,100y Breast,SCY,100,Breast,115.99,98.36,-17.63,26,,Split: 47.59 + 50.77
+SJAC Gator Classic 9-12,2026-12-05,50y Back,SCY,50,Back,50.38,43.81,-6.57,32,37,
+SJAC Gator Classic 9-12,2026-12-05,100y Free,SCY,100,Free,87.53,84.01,-3.52,38,,Split: 39.28 + 44.73
+SJAC Gator Classic 9-12,2026-12-06,50y Free,SCY,50,Free,36.42,36.08,-0.34,45,44,
+SJAC Gator Classic 9-12,2026-12-06,100y IM,SCY,100,IM,94.92,94.07,-0.85,40,,Split: 44.81 + 49.26
+WMY Boys 2 vs RY (scoreboard),2026-12-19,50y Breast,SCY,50,Breast,46.09,44.64,-1.45,1,,Scoreboard time (unofficial)
+WMY Boys 2 vs RY (scoreboard),2026-12-19,50y Fly,SCY,50,Fly,58.90,46.55,-12.35,4,,Scoreboard time (unofficial)
