@@ -88,7 +88,14 @@
       margin-bottom: 4px;
       color: #1a1a2e;
     }
-    .event-row .orig { font-size: 10px; color: #9aa8bd; margin-right: 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .event-row .orig { font-size: 10px; color: #9aa8bd; margin-right: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .course-tag { display: inline-block; font-size: 9px; font-weight: 700; letter-spacing: .04em; padding: 1px 5px; border-radius: 4px; margin-right: 8px; vertical-align: middle; white-space: nowrap; }
+    .tag-SCY { background: #e3f4ea; color: #1e7a46; }
+    .tag-SCM { background: #fdf0d9; color: #9a6400; }
+    .tag-LCM { background: #e6ecf7; color: #3d5a8a; }
+    .course-key { margin-top: 8px; font-size: 12px; color: #5a6a85; }
+    .course-key .course-tag { margin-right: 4px; }
+    .course-key .key-item { margin: 0 6px; white-space: nowrap; }
     .event-row .time.conv { color: #5a6a85; font-weight: 500; }
     .event-card .stroke-badge {
       display: inline-block;
@@ -196,6 +203,7 @@
   <div class="avatar">TM</div>
   <h1>Tommy</h1>
   <p>WMY-NJ &nbsp;·&nbsp; Age 12 &nbsp;·&nbsp; Boys 11–12 &nbsp;·&nbsp; All times in yards &nbsp;·&nbsp; ≈ = converted from meters</p>
+  <p class="course-key"><span class="key-item"><span class="course-tag tag-SCY">SCY</span>short course yards (25 yd pool)</span><span class="key-item"><span class="course-tag tag-SCM">SCM</span>short course meters (25 m)</span><span class="key-item"><span class="course-tag tag-LCM">LCM</span>long course meters (50 m)</span></p>
 </header>
 
 <div class="cards" id="summary-cards"></div>
@@ -316,6 +324,7 @@ raw.forEach(r => {
 });
 function timeLabel(s) { return (s.converted ? "≈ " : "") + fmtTime(s.yards); }
 function origLabel(s) { return s.converted ? `${fmtTime(s.finals)} ${COURSE_SHORT[s.course]}` : ""; }
+function courseTag(s)  { return `<span class="course-tag tag-${s.course}" title="${({SCY:'Short course yards',SCM:'Short course meters',LCM:'Long course meters'})[s.course]}">${s.course}</span>`; }
 
 // ── Group by event (sorted chronologically) ───────────────────────────────────
 const byEvent = {};
@@ -384,7 +393,7 @@ const sectionsHtml = strokeOrder.filter(s => byStroke[s]).map(stroke => {
     }
 
     const rowsHtml = swims.map(s => {
-      const meetCell = `<span class="meet-name">${shortMeet(s.meet)} · ${fmtDate(s.date)}</span>`;
+      const meetCell = `<span class="meet-name">${shortMeet(s.meet)} · ${fmtDate(s.date)}</span>${courseTag(s)}`;
       if (s.dq) return `<div class="event-row">
         ${meetCell}
         <span class="time" style="color:#c0392b">DQ</span>
@@ -403,7 +412,7 @@ const sectionsHtml = strokeOrder.filter(s => byStroke[s]).map(stroke => {
           </div>`;
         }
       }
-      const orig = s.converted ? `<span class="orig">${origLabel(s)}</span>` : "";
+      const orig = s.converted ? `<span class="orig">${fmtTime(s.finals)} →</span>` : "";
       return `<div class="event-row">
         ${meetCell}
         ${orig}<span class="time${s.converted ? " conv" : ""}">${timeLabel(s)}</span>
@@ -480,7 +489,7 @@ document.getElementById("best-times-body").innerHTML = sortedEvents.map(eventNam
   const cls       = eventDrop !== null ? (eventDrop <= 0 ? "drop" : "added") : "";
   return `<tr>
     <td>${eventName}</td>
-    <td class="best-time">${timeLabel(best)}</td>
+    <td class="best-time">${timeLabel(best)} ${courseTag(best)}</td>
     <td>${shortMeet(best.meet)}</td>
     <td>${best.date}</td>
     <td class="${cls}">${eventDrop !== null && eventDrop !== 0 ? fmtDelta(eventDrop) + "s" : "—"}</td>
